@@ -1,3 +1,4 @@
+import './config/env';
 import { Module } from '@nestjs/common';
 import { MongooseModule } from '@nestjs/mongoose';
 import { GraphQLModule } from '@nestjs/graphql';
@@ -6,13 +7,8 @@ import { ApolloDriver } from '@nestjs/apollo';
 import { AppController } from './app.controller';
 import { AppService } from './app.service';
 
-import { ProvinciasModule } from './provincias/provincias.module';
-import { MunicipiosModule } from './municipios/municipios.module';
-import { MonedasModule } from './monedas/monedas.module';
-import { CategoriasModule } from './categorias/categorias.module';
-import { AnunciosModule } from './anuncios/anuncios.module';
-import { SubcategoriasModule } from './subcategorias/subcategorias.module';
-import { UploadModule } from './upload/upload.module'; // ✅ Importa aquí
+import { UploadModule } from './upload/upload.module';
+import { Ps5Module } from './PS5/ps5.module';
 
 @Module({
   imports: [
@@ -25,16 +21,10 @@ import { UploadModule } from './upload/upload.module'; // ✅ Importa aquí
       csrfPrevention: false,
     }),
 
-    ProvinciasModule,
-    MunicipiosModule,
-    MonedasModule,
-    CategoriasModule,
-    SubcategoriasModule,
-    AnunciosModule,
+    Ps5Module,
     UploadModule,
   ],
   controllers: [AppController],
   providers: [AppService],
 })
 export class AppModule {}
-
