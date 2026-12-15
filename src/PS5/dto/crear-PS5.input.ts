@@ -5,9 +5,6 @@ export class CrearPS5Input {
   @Field()
   Nombre: string;
 
-  @Field(() => Float)
-  Tamano: number;
-
   @Field(() => Int, { nullable: true })
   AnnoAct?: number;
 
@@ -16,7 +13,4 @@ export class CrearPS5Input {
 
   @Field({ nullable: true })
   Sinopsis?: string;
-
-  @Field(() => Int)
-  Precio: number;
 }

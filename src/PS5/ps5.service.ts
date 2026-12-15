@@ -6,7 +6,6 @@ import { Counter } from './counter.schema';
 import { CrearPS5Input } from './dto/crear-PS5.input';
 import { ActualizarJuegoInput } from './dto/update-PS5.input';
 import { PS5Result } from './dto/types/PS5-result.type';
-import { formatearTamano, normalizarTamano } from './tamano.util';
 import { UploadService } from '../upload/upload.service';
 
 const COUNTER_NAME = 'PS5';
@@ -37,18 +36,6 @@ export class Ps5Service {
     return counter.value;
   }
 
-  private prepararTamano(tamano: number): {
-    Tamano: number;
-    TamanoFormateado: string;
-  } {
-    try {
-      const Tamano = normalizarTamano(tamano);
-      return { Tamano, TamanoFormateado: formatearTamano(Tamano) };
-    } catch {
-      throw new BadRequestException('Tamano invalido');
-    }
-  }
-
   private async borrarPortada(url?: string | null): Promise<void> {
     if (!url) return;
 
@@ -66,17 +53,13 @@ export class Ps5Service {
     }
 
     const nextId = await this.getNextId();
-    const tamano = this.prepararTamano(data.Tamano);
 
     const nuevo = new this.juegoModel({
       Id: nextId,
       Nombre: nombre,
-      Tamano: tamano.Tamano,
       AnnoAct: data.AnnoAct,
       Portada: data.Portada,
       Sinopsis: data.Sinopsis,
-      Precio: data.Precio,
-      TamanoFormateado: tamano.TamanoFormateado,
     });
 
     return nuevo.save();
@@ -98,15 +81,8 @@ export class Ps5Service {
       update.Nombre = nombre;
     }
 
-    if (data.Tamano !== undefined) {
-      const tamano = this.prepararTamano(data.Tamano);
-      update.Tamano = tamano.Tamano;
-      update.TamanoFormateado = tamano.TamanoFormateado;
-    }
-
     if (data.AnnoAct !== undefined) update.AnnoAct = data.AnnoAct;
     if (data.Sinopsis !== undefined) update.Sinopsis = data.Sinopsis;
-    if (data.Precio !== undefined) update.Precio = data.Precio;
 
     if (data.Portada !== undefined && data.Portada !== actual.Portada) {
       await this.borrarPortada(actual.Portada);

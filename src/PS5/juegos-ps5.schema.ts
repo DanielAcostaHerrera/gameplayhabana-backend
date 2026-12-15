@@ -9,9 +9,6 @@ export class JuegoPS5 extends Document {
   @Prop({ required: true })
   Nombre: string;
 
-  @Prop({ required: true })
-  Tamano: number;
-
   @Prop({ required: false })
   AnnoAct?: number;
 
@@ -20,12 +17,6 @@ export class JuegoPS5 extends Document {
 
   @Prop({ required: false })
   Sinopsis?: string;
-
-  @Prop({ required: true })
-  Precio: number;
-
-  @Prop({ required: true })
-  TamanoFormateado: string;
 }
 
 export const JuegoPS5Schema = SchemaFactory.createForClass(JuegoPS5);

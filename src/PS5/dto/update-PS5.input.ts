@@ -8,9 +8,6 @@ export class ActualizarJuegoInput {
   @Field({ nullable: true })
   Nombre?: string;
 
-  @Field(() => Float, { nullable: true })
-  Tamano?: number;
-
   @Field(() => Int, { nullable: true })
   AnnoAct?: number;
 
@@ -19,7 +16,4 @@ export class ActualizarJuegoInput {
 
   @Field({ nullable: true })
   Sinopsis?: string;
-
-  @Field(() => Int, { nullable: true })
-  Precio?: number;
 }

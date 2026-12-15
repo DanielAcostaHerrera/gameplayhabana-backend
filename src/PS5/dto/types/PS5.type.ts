@@ -8,9 +8,6 @@ export class PS5Type {
     @Field()
     Nombre: string;
 
-    @Field()
-    Tamano: number;
-
     @Field(() => Int, { nullable: true })
     AnnoAct?: number;
 
@@ -19,10 +16,4 @@ export class PS5Type {
 
     @Field({ nullable: true })
     Sinopsis?: string;
-
-    @Field(() => Int)
-    Precio: number;
-
-    @Field()
-    TamanoFormateado: string;
 }
