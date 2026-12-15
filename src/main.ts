@@ -3,19 +3,41 @@ import { NestFactory } from '@nestjs/core';
 import { AppModule } from './app.module';
 import { NestExpressApplication } from '@nestjs/platform-express';
 
-async function bootstrap() {
+let cachedServer: any;
 
+async function createApp() {
   const app = await NestFactory.create<NestExpressApplication>(AppModule);
 
-  // Habilitar CORS igual que en el catálogo
   app.enableCors({
-    origin: '*', // puedes poner la URL del frontend si quieres restringir
-    methods: 'GET,HEAD,PUT,PATCH,POST,DELETE',
+    origin: '*',
+    methods: 'GET,HEAD,PUT,PATCH,POST,DELETE,OPTIONS',
     credentials: true,
   });
 
-  // Usar el puerto asignado por Render o 3000 en local
-  const port = process.env.PORT || 3000;
-  await app.listen(port);
+  await app.init();
+  return app.getHttpAdapter().getInstance();
 }
-bootstrap();
+
+// Función que ejecutará Vercel en la nube
+export default async function handler(req: any, res: any) {
+  if (!cachedServer) {
+    cachedServer = await createApp();
+  }
+  return cachedServer(req, res);
+}
+
+// Ejecución tradicional cuando corres el proyecto en tu PC (local)
+if (!process.env.VERCEL) {
+  async function bootstrap() {
+    const app = await NestFactory.create<NestExpressApplication>(AppModule);
+    app.enableCors({
+      origin: '*',
+      methods: 'GET,HEAD,PUT,PATCH,POST,DELETE,OPTIONS',
+      credentials: true,
+    });
+    const port = process.env.PORT || 3000;
+    await app.listen(port);
+  }
+  bootstrap();
+}
+
