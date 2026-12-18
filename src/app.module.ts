@@ -11,6 +11,7 @@ import { AppService } from './app.service';
 import { UploadModule } from './upload/upload.module';
 import { Ps5Module } from './PS5/ps5.module';
 import { AccesoriosModule } from './Accesorios/accesorios.module';
+import { JuegosModule } from './PC/juegos.module';
 
 @Module({
   imports: [
@@ -25,6 +26,7 @@ import { AccesoriosModule } from './Accesorios/accesorios.module';
 
     Ps5Module,
     AccesoriosModule,
+    JuegosModule,
     UploadModule,
   ],
   controllers: [AppController],
