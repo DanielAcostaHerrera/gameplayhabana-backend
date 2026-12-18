@@ -1,4 +1,5 @@
 import './config/env';
+
 import { Module } from '@nestjs/common';
 import { MongooseModule } from '@nestjs/mongoose';
 import { GraphQLModule } from '@nestjs/graphql';
@@ -9,6 +10,7 @@ import { AppService } from './app.service';
 
 import { UploadModule } from './upload/upload.module';
 import { Ps5Module } from './PS5/ps5.module';
+import { AccesoriosModule } from './Accesorios/accesorios.module';
 
 @Module({
   imports: [
@@ -22,6 +24,7 @@ import { Ps5Module } from './PS5/ps5.module';
     }),
 
     Ps5Module,
+    AccesoriosModule,
     UploadModule,
   ],
   controllers: [AppController],
