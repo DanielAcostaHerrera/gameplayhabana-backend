@@ -23,9 +23,6 @@ export class JuegoType {
     @Field({ nullable: true })
     Requisitos?: string;
 
-    @Field(() => Int)
-    Precio: number;
-
     @Field()
     TamanoFormateado: string;
 }
