@@ -2,7 +2,7 @@ import { Prop, Schema, SchemaFactory } from '@nestjs/mongoose';
 import { Document } from 'mongoose';
 
 @Schema({ collection: 'Juegos' })
-export class Juego extends Document {
+export class JuegoPC extends Document {
     @Prop({ required: true, unique: true })
     Id: number;
 
@@ -25,4 +25,4 @@ export class Juego extends Document {
     Requisitos?: string;
 }
 
-export const JuegoSchema = SchemaFactory.createForClass(Juego);
+export const JuegoPCSchema = SchemaFactory.createForClass(JuegoPC);
