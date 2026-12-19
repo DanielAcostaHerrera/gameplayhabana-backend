@@ -12,6 +12,7 @@ import { UploadModule } from './upload/upload.module';
 import { Ps5Module } from './PS5/ps5.module';
 import { AccesoriosModule } from './Accesorios/accesorios.module';
 import { JuegosModule } from './PC/juegos.module';
+import { Ps4Module } from './PS4/ps4.module';
 
 @Module({
   imports: [
@@ -25,6 +26,7 @@ import { JuegosModule } from './PC/juegos.module';
     }),
 
     Ps5Module,
+    Ps4Module,
     AccesoriosModule,
     JuegosModule,
     UploadModule,
